@@ -3,7 +3,7 @@ import type { SessionMessageInfo } from "@opencode/client/promise"
 import { createEffect, on, onCleanup } from "solid-js"
 import { createMutationGate } from "opencode-plugin-dom"
 import { resolveTranslation } from "./i18n"
-import { contextEnabled, datesEnabled, relativeSidebar, type StoredSettings } from "./settings"
+import { contextEnabled, datesEnabled, relativeRows, stampStyle, type StoredSettings } from "./settings"
 import { formatAbsolute, formatElapsed, formatFull, formatStamp, formatTurn } from "./time"
 
 type SessionEntry = {
@@ -100,7 +100,7 @@ export function setupDomTimestamps(input: {
 
   const options = () => ({
     locale: input.locale(),
-    format: input.settings().format,
+    format: stampStyle(input.settings()),
     clock: input.settings().clock,
   })
 
@@ -500,7 +500,14 @@ export function setupDomTimestamps(input: {
         return
       }
 
-      ensureTrail(button, "home", sessionID, entry, datesEnabled(settings) && settings.home)
+      ensureTrail(
+        button,
+        "home",
+        sessionID,
+        entry,
+        datesEnabled(settings) && settings.home,
+        relativeRows(settings),
+      )
     })
   }
 
@@ -653,7 +660,7 @@ export function setupDomTimestamps(input: {
   function renderSidebar(rows: NodeListOf<HTMLElement>, unique: Map<string, SessionEntry>) {
     const settings = input.settings()
     const showDate = datesEnabled(settings) && sidebarEnabled(settings)
-    const relative = relativeSidebar(settings)
+    const relative = relativeRows(settings)
 
     rows.forEach((row) => {
       const title = row.getAttribute("title")?.trim()
@@ -735,6 +742,7 @@ export function setupDomTimestamps(input: {
         sessionID ?? "",
         entry,
         datesEnabled(input.settings()) && sidebarEnabled(input.settings()),
+        relativeRows(input.settings()),
       )
     })
 

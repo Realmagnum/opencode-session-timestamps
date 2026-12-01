@@ -1,7 +1,15 @@
 import { For, Show, createMemo } from "solid-js"
 import type { SlotMap } from "@opencode/plugin/gui"
 import type { Context } from "@opencode/plugin/gui"
-import { DEFAULT_SETTINGS, datesEnabled, type StoredSettings, type TimestampClock, type TimestampFormat } from "./settings"
+import {
+  DEFAULT_SETTINGS,
+  datesEnabled,
+  stampMode,
+  stampStyle,
+  type StampMode,
+  type StoredSettings,
+  type TimestampClock,
+} from "./settings"
 import { formatElapsed, formatFull, formatStamp } from "./time"
 import { resolveTranslation, type TranslationParams } from "./i18n"
 
@@ -233,7 +241,7 @@ export function SessionHeaderStamp(props: {
 
   const options = () => ({
     locale: props.locale(),
-    format: props.settings().format,
+    format: stampStyle(props.settings()),
     clock: props.settings().clock,
   })
 
@@ -296,7 +304,8 @@ export function SettingsView(props: {
   }
 
   const current = () => ({ ...DEFAULT_SETTINGS, ...props.settings() })
-  const options = () => ({ locale: props.locale(), format: current().format, clock: current().clock })
+  const options = () => ({ locale: props.locale(), format: stampStyle(current()), clock: current().clock })
+  const mode = () => stampMode(current())
   const now = Date.now()
 
   const sample = [
@@ -314,7 +323,7 @@ export function SettingsView(props: {
   ]
 
   const Toggle = (row: {
-    key: "enabled" | "header" | "home" | "sidebar" | "sidebarRelative" | "messages" | "contextRing"
+    key: "enabled" | "header" | "home" | "sidebar" | "messages" | "contextRing"
     label: string
     desc: string
   }) => (
@@ -335,9 +344,10 @@ export function SettingsView(props: {
     </div>
   )
 
-  const formatOptions: Array<{ value: TimestampFormat; label: string }> = [
-    { value: "auto", label: t("settings.format.auto") },
+  const formatOptions: Array<{ value: StampMode; label: string }> = [
+    { value: "friendly", label: t("settings.format.friendly") },
     { value: "absolute", label: t("settings.format.absolute") },
+    { value: "relative", label: t("settings.format.relative") },
   ]
 
   const clockOptions: Array<{ value: TimestampClock; label: string }> = [
@@ -409,8 +419,12 @@ export function SettingsView(props: {
           </div>
           <select
             class="ocst-select"
-            value={current().format}
-            onChange={(event) => props.update({ format: event.currentTarget.value as TimestampFormat })}
+            value={mode()}
+            onChange={(event) => {
+              const value = event.currentTarget.value as StampMode
+
+              props.update({ format: value, sidebarRelative: value === "relative" })
+            }}
           >
             <For each={formatOptions}>{(option) => <option value={option.value}>{option.label}</option>}</For>
           </select>
@@ -429,30 +443,20 @@ export function SettingsView(props: {
           </select>
         </div>
 
-        <Toggle
-          key="sidebarRelative"
-          label={t("settings.format.relative")}
-          desc={t("settings.format.relative.desc")}
-        />
-
         <div class="ocst-settings-row">
           <div class="ocst-settings-copy">
             <span class="ocst-settings-label">{t("settings.preview.label")}</span>
             <span class="ocst-settings-desc">{t("settings.preview.hint")}</span>
           </div>
           <div class="ocst-preview">
-            <For each={sample}>{(value) => <span>{formatStamp(value, options())}</span>}</For>
-          </div>
-        </div>
-
-        <div class="ocst-settings-row">
-          <div class="ocst-settings-copy">
-            <span class="ocst-settings-label">{t("settings.preview.relative")}</span>
-            <span class="ocst-settings-desc">{t("settings.preview.relative.hint")}</span>
-          </div>
-          <div class="ocst-preview">
-            <For each={elapsedSample}>
-              {(value) => <span>{formatElapsed(value, { now, translate: t })}</span>}
+            <For each={mode() === "relative" ? elapsedSample : sample}>
+              {(value) => (
+                <span>
+                  {mode() === "relative"
+                    ? formatElapsed(value, { now, translate: t })
+                    : formatStamp(value, options())}
+                </span>
+              )}
             </For>
           </div>
         </div>

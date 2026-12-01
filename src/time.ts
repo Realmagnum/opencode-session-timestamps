@@ -1,8 +1,11 @@
-import type { TimestampClock, TimestampFormat } from "./settings"
+import type { TimestampClock } from "./settings"
+
+/** `auto` is today's clock / yesterday's name / a short date; `absolute` always carries the date. */
+export type StampStyle = "auto" | "absolute"
 
 export type TimeOptions = {
   readonly locale: string
-  readonly format: TimestampFormat
+  readonly format: StampStyle
   readonly clock: TimestampClock
 }
 

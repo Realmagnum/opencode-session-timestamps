@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.4.0] - 2026-11-29
+
+### Changed
+
+- **One stamp-style dropdown instead of a relative-time checkbox.** **Format → Stamp style** now offers Friendly (`15:42`, `Yesterday, 09:05`), Always date + time and Relative (`49m`, `3h`, `2d`). The old `sidebarRelative` switch is gone; settings saved by 1.3.0 keep their choice — an absolute date stays absolute, and a switched-off relative stamp becomes Friendly. The header and transcript still show moments in time, not ages.
+- **Relative mode now covers every session row** — Home, the sidebar and session tabs, not just the sidebar. The exact created and updated dates remain in the tooltip and tab hover preview.
+- The settings preview follows the selected mode and shows the elapsed-time samples only in Relative mode.
+
+---
+
 ## [1.3.0] - 2026-11-17
 
 ### Added
