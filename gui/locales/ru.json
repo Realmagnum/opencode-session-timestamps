@@ -1,0 +1,13 @@
+{
+  "settings.title": "Метки времени сессий",
+  "settings.description": "Добавляет даты в шапке сессии, кольцо заполнения контекста (ui.progressCircle) и время ответа в футере ходов ассистента. Время в сайдбаре и у промптов пользователя встроено в OpenCode Desktop 2.6+.",
+  "settings.enabled": "Включить метки времени",
+  "settings.headerDates": "Показывать даты в шапке сессии",
+  "settings.turnFooter": "Показывать время в футере ответа ассистента",
+  "settings.elapsed": "Показывать длительность ответа",
+  "settings.contextRing": "Показывать кольцо контекста в шапке",
+  "settings.reset": "Сбросить настройки",
+  "header.created": "Создана",
+  "header.updated": "Обновлена",
+  "header.context": "Контекст: {{used}} / {{limit}} ({{percent}}%)"
+}

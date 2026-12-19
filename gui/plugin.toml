@@ -1,0 +1,10 @@
+id = "session-timestamps"
+name = "Session Timestamps"
+version = "2.0.0"
+contract = "1.22"
+description = "Session header dates, context usage ring, and assistant turn timestamps for OpenCode Desktop 2.6+ (Rune)."
+entry = "init.js"
+
+[[stores]]
+name = "timestamps"
+scope = "global"

@@ -1,0 +1,13 @@
+{
+  "settings.title": "Session Timestamps",
+  "settings.description": "Adds session header dates, a context usage ring (ui.progressCircle), and assistant turn timestamps. Sidebar row times and user prompt timestamps are built into OpenCode Desktop 2.6+.",
+  "settings.enabled": "Enable session timestamps",
+  "settings.headerDates": "Show dates in session header",
+  "settings.turnFooter": "Show timestamps in assistant turn footer",
+  "settings.elapsed": "Show response elapsed time",
+  "settings.contextRing": "Show context usage ring in session header",
+  "settings.reset": "Reset to defaults",
+  "header.created": "Created",
+  "header.updated": "Updated",
+  "header.context": "Context: {{used}} / {{limit}} ({{percent}}%)"
+}

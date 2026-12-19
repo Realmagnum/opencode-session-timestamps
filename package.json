@@ -1,7 +1,7 @@
 {
   "name": "opencode-session-timestamps",
-  "version": "1.4.0",
-  "description": "Session, turn and message timestamps for OpenCode Desktop: dates for sessions and inline send/answer times in the transcript",
+  "version": "2.0.0",
+  "description": "Session header dates, context usage ring, and assistant turn timestamps for OpenCode Desktop (2.6+ Rune)",
   "author": "Realmagnum <realmagnum@gmail.com>",
   "license": "MIT",
   "repository": {
@@ -19,38 +19,28 @@
     "opencode-gui",
     "timestamps",
     "sessions",
-    "transcript",
-    "solidjs"
+    "rune",
+    "psychoscript"
   ],
   "type": "module",
   "exports": {
     ".": "./src/index.js",
-    "./gui-experimental": "./dist/gui-experimental.cjs"
+    "./gui-experimental": "./gui/plugin.toml"
   },
   "files": [
-    "dist",
+    "gui",
     "src",
     "server.js",
-    "gui-experimental.cjs",
     "README.md",
     "README_RU.md",
     "LICENSE"
   ],
   "scripts": {
-    "build": "vite build && cp dist/gui-experimental.cjs gui-experimental.cjs",
-    "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test test/*.test.ts",
-    "ci": "npm run typecheck && npm test && npm run build",
-    "check:dom": "node ../opencode-plugin-dom/scripts/check-dom.mjs ."
+    "test": "node --experimental-strip-types --test test/i18n.test.ts test/settings.test.ts test/time.test.ts test/gui-format.test.mjs",
+    "ci": "npm test"
   },
   "devDependencies": {
-    "@opencode/plugin": "^2.3.0",
-    "solid-js": "^1.9.18",
-    "typescript": "^5.9.3",
-    "vite": "^8.3.6",
-    "vite-plugin-solid": "^2.11.15"
-  },
-  "dependencies": {
-    "opencode-plugin-dom": "file:../opencode-plugin-dom"
+    "@opencode/plugin": "^2.6.0",
+    "typescript": "^5.9.3"
   }
 }
