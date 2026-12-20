@@ -1,5 +1,10 @@
 # opencode-session-timestamps
 
+> [!NOTE]
+> **OpenCode Desktop `>= 2.6.0` (Rune / Psychoscript)** — нативный плагин в `gui/` (`gui/plugin.toml`, 0 привилегий).
+> В Desktop 2.6+ уже встроены относительное время в сайдбаре (*List Options → Show on row → Time*), время промпта пользователя (`sent_label`) и тултип длительности ответа. Версия `2.0.0` для Rune добавляет то, чего по-прежнему нет: точные **даты в шапке сессии**, нативное **кольцо контекста (`ui.progressCircle`)** и **время в футере ответов ассистента** (`session.message.footer`).
+> Для **OpenCode Desktop `<= 2.5.1` (Electron)** сохранён legacy-бандл в `legacy/electron-plugin/`.
+
 > **Даты и время там, где OpenCode Desktop их не показывает: шапка сессии, списки на Home и в сайдбаре, вкладки и каждый ход в транскрипте.**  
 > 🌐 *[English documentation](./README.md)*
 

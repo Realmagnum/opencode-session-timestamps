@@ -1,5 +1,10 @@
 # opencode-session-timestamps
 
+> [!NOTE]
+> **OpenCode Desktop `>= 2.6.0` (Rune / Psychoscript)** — zero-privilege native plugin in `gui/` (`gui/plugin.toml`, 0 capabilities).
+> Desktop 2.6+ now natively renders sidebar relative times (*List Options → Show on row → Time*), user prompt `sent_label`, and assistant duration tooltips. The `2.0.0` Rune plugin focuses on what is still missing: exact **session header dates**, a native **`ui.progressCircle` context usage ring**, and **assistant turn footer clocks** (`session.message.footer`).
+> For **OpenCode Desktop `<= 2.5.1` (Electron)**, the frozen legacy bundle is preserved in `legacy/electron-plugin/`.
+
 > **Dates and times where OpenCode Desktop does not show them: session headers, Home and sidebar rows, session tabs, and every transcript turn.**  
 > 🌐 *[Документация на русском языке (Russian documentation)](./README_RU.md)*
 
